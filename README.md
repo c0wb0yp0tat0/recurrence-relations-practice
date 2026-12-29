@@ -89,3 +89,23 @@ The rule becomes level = 0.25 × level + 100. The fixed point is 100 / (1 − 0.
 ## License
 
 MIT
+
+## Extensions added by the FIBONACCI-AMBUSH leg (2026-12-29) — clearly marked, NOT the original suite
+
+`FA_recurrence_ambush.py` is an **addition** by a downstream reader on this fork
+(`c0wb0yp0tat0/recurrence-relations-practice`), written for a research note on
+the "Fibonacci ambush" (`F(n)=F(n-1)+F(n-2)` IS a recurrence). It **imports this
+repo's own functions** (`is_stable` from `04_stability.py`, `ar2_stationary`
+from `05_ar_models.py`, `fib_memo` from `08_dynamic_programming.py`, via
+`importlib` because the module names begin with digits) and uses the fork's
+stability / AR-stationarity machinery as the ambush's stored-momentum
+conditions. Run: `python FA_recurrence_ambush.py`.
+
+Computed there: characteristic roots `1.618033989, -0.618033989`; gain `phi>1`
+means the ambush is deliberately non-stationary; `is_stable([1,1]) == False`;
+`ar2_stationary(1,1) == (False, False)`; and a measured four-falsifier battery
+(waste, sign-flip, cadence loss, storage saturation).
+
+The original MIT notice in `LICENSE` (Copyright (c) 2026 Kamrun Nahar) is kept
+verbatim and applies to this addition too. Original suite code is unchanged;
+no original file was modified.
